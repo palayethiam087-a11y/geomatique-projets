@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Géomatique — Projets d'Examen Final</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   VARIABLES — Light & Dark
+══════════════════════════════════════════ */
+:root {
+  --ink:      #0f1a12;
+  --paper:    #f4f0e8;
+  --moss:     #3a6b45;
+  --sage:     #7aab82;
+  --earth:    #c4824a;
+  --sky:      #4a82ab;
+  --sand:     #e8dfc8;
+  --mist:     #d4e8d4;
+  --card-bg:  #faf8f3;
+  --border:   #d4ccb8;
+  --shadow:   rgba(15,26,18,0.10);
+  --filter-bg:#0f1a12;
+}
+
+[data-theme="dark"] {
+  --ink:      #e8f0e8;
+  --paper:    #111a13;
+  --moss:     #4d8c5a;
+  --sage:     #7aab82;
+  --earth:    #d4935a;
+  --sky:      #5a92bb;
+  --sand:     #1e2a1f;
+  --mist:     #1a2e1c;
+  --card-bg:  #182019;
+  --border:   #2a3d2c;
+  --shadow:   rgba(0,0,0,0.4);
+  --filter-bg:#0a120b;
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ══════════════════════════════════════════
+   PROGRESS BAR (scroll de page)
+══════════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--moss), var(--earth));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--moss);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-left::after {
+  content: '';
+  position: absolute;
+  right: -40px; top: 0;
+  width: 80px; height: 100%;
+  background: var(--moss);
+  clip-path: polygon(0 0, 0% 100%, 100% 100%);
+  z-index: 3;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--earth);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+  color: var(--paper);
+  line-height: 1.08;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-title em { color: var(--sage); font-style: italic; }
+
+.hero-desc {
+  color: rgba(244,240,232,0.75);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 400px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--earth);
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 26px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 6px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+}
+.hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,130,74,0.4); }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  color: rgba(244,240,232,0.85);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 13px 20px;
+  font-size: 0.92rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-family: 'Outfit', sans-serif;
+}
+.theme-toggle:hover { background: rgba(255,255,255,0.2); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-right {
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 60px 40px 60px 80px;
+  transition: background 0.3s;
+}
+
+.map-graphic {
+  width: 100%;
+  max-width: 440px;
+  animation: floatMap 6s ease-in-out infinite;
+}
+@keyframes floatMap {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+.stat-pills {
+  position: absolute;
+  bottom: 60px; right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--moss);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px var(--shadow);
+  opacity: 0;
+  animation: slideIn 0.6s ease forwards;
+}
+.pill:nth-child(1) { animation-delay: 0.7s; }
+.pill:nth-child(2) { animation-delay: 1.0s; }
+.pill:nth-child(3) { animation-delay: 1.3s; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--earth); flex-shrink: 0; }
+
+/* ══════════════════════════════════════════
+   STICKY NAVBAR
+══════════════════════════════════════════ */
+.filter-section {
+  background: var(--filter-bg);
+  padding: 16px 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  transition: background 0.3s;
+}
+.filter-label {
+  color: rgba(244,240,232,0.45);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(244,240,232,0.18);
+  color: rgba(244,240,232,0.7);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.83rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: #fff;
+}
+
+/* Search */
+.search-wrap { margin-left: auto; position: relative; }
+.search-icon {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(244,240,232,0.4);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+#searchInput {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(244,240,232,0.15);
+  color: rgba(244,240,232,0.9);
+  padding: 7px 14px 7px 34px;
+  border-radius: 20px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.83rem;
+  width: 200px;
+  outline: none;
+  transition: border 0.2s, width 0.3s;
+}
+#searchInput::placeholder { color: rgba(244,240,232,0.35); }
+#searchInput:focus { border-color: var(--moss); width: 260px; }
+
+/* ══════════════════════════════════════════
+   SECTION PROJECTS
+══════════════════════════════════════════ */
+.section { padding: 72px 60px; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 44px; }
+.section-title { font-family: 'DM Serif Display', serif; font-size: 2rem; }
+.section-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--earth);
+  background: rgba(196,130,74,0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.no-results {
+  text-align: center;
+  padding: 60px 0;
+  color: rgba(100,120,100,0.55);
+  font-size: 1rem;
+  display: none;
+}
+.no-results.show { display: block; }
+
+/* GRID */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+/* CARD */
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cardIn 0.5s ease forwards;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 44px var(--shadow);
+  border-color: var(--moss);
+}
+.project-card.hidden { display: none; }
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-card:nth-child(2) { animation-delay: 0.10s; }
+.project-card:nth-child(3) { animation-delay: 0.15s; }
+.project-card:nth-child(4) { animation-delay: 0.20s; }
+.project-card:nth-child(5) { animation-delay: 0.25s; }
+.project-card:nth-child(6) { animation-delay: 0.30s; }
+.project-card:nth-child(7) { animation-delay: 0.35s; }
+
+.card-header {
+  padding: 24px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.card-icon {
+  width: 50px; height: 50px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.card-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.tag-env   { color: var(--moss); border-color: var(--moss); background: rgba(58,107,69,0.08); }
+.tag-urban { color: var(--sky);  border-color: var(--sky);  background: rgba(74,130,171,0.08); }
+.tag-risk  { color: var(--earth);border-color: var(--earth);background: rgba(196,130,74,0.08); }
+.tag-data  { color: #7b5ea7;     border-color: #7b5ea7;     background: rgba(123,94,167,0.08); }
+
+.card-body { padding: 18px 24px 20px; flex: 1; display: flex; flex-direction: column; }
+.card-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: rgba(100,140,100,0.5); margin-bottom: 5px; }
+.card-title { font-family: 'DM Serif Display', serif; font-size: 1.22rem; line-height: 1.3; margin-bottom: 10px; }
+.card-desc { font-size: 0.88rem; color: rgba(60,90,65,0.7); line-height: 1.65; flex: 1; }
+[data-theme="dark"] .card-desc { color: rgba(180,200,180,0.6); }
+
+.card-footer { padding: 0 24px 22px; display: flex; align-items: center; justify-content: space-between; }
+.difficulty { display: flex; align-items: center; gap: 7px; }
+.diff-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: rgba(100,120,100,0.5); text-transform: uppercase; }
+.diff-dots { display: flex; gap: 4px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.dot.filled { background: var(--earth); }
+
+.expand-btn {
+  background: var(--moss);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 15px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+}
+.expand-btn:hover { background: #2d5536; transform: translateX(2px); }
+
+/* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,18,11,0.65);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s;
+  backdrop-filter: blur(5px);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--card-bg);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 700px;
+  max-height: 88vh;
+  overflow-y: auto;
+  transform: translateY(24px) scale(0.98);
+  transition: transform 0.28s;
+  border: 1px solid var(--border);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+/* Barre de lecture dans le modal */
+.modal-progress { height: 3px; background: var(--border); position: sticky; top: 0; z-index: 5; }
+.modal-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--moss), var(--earth));
+  transition: width 0.1s;
+}
+
+.modal-top {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.modal-title-wrap { flex: 1; }
+.modal-counter { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--earth); margin-bottom: 6px; }
+.modal-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; line-height: 1.2; }
+
+.modal-controls { display: flex; gap: 6px; align-items: center; }
+.modal-nav-btn, .modal-close {
+  background: var(--sand);
+  border: 1px solid var(--border);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.18s;
+  color: var(--ink);
+}
+.modal-nav-btn:hover { background: var(--mist); }
+.modal-nav-btn:disabled { opacity: 0.3; cursor: default; }
+.modal-close:hover { background: #f0c8b0; }
+
+.modal-body { padding: 24px 32px 32px; }
+
+.modal-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--earth);
+  margin-bottom: 10px;
+  margin-top: 22px;
+}
+.modal-section-title:first-child { margin-top: 0; }
+
+.modal-text { font-size: 0.93rem; color: rgba(60,90,65,0.8); line-height: 1.75; }
+[data-theme="dark"] .modal-text { color: rgba(180,210,180,0.75); }
+
+.steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.steps-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: rgba(60,90,65,0.8);
+  line-height: 1.6;
+}
+[data-theme="dark"] .steps-list li { color: rgba(180,210,180,0.75); }
+
+.step-num {
+  background: var(--moss);
+  color: #fff;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tools-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool-chip {
+  background: var(--mist);
+  color: var(--moss);
+  border: 1px solid rgba(58,107,69,0.2);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.76rem;
+}
+
+.deliverables { display: flex; flex-direction: column; gap: 8px; }
+.deliv-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: rgba(60,90,65,0.8); }
+[data-theme="dark"] .deliv-item { color: rgba(180,210,180,0.75); }
+
+/* ══════════════════════════════════════════
+   TIPS & FOOTER
+══════════════════════════════════════════ */
+.tips-section {
+  background: var(--moss);
+  padding: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+}
+.tips-header { grid-column: 1 / -1; font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--paper); }
+.tip-card {
+  background: rgba(244,240,232,0.07);
+  border: 1px solid rgba(244,240,232,0.14);
+  border-radius: 10px;
+  padding: 22px;
+  transition: background 0.2s;
+}
+.tip-card:hover { background: rgba(244,240,232,0.13); }
+.tip-icon { font-size: 1.4rem; margin-bottom: 10px; }
+.tip-title { font-weight: 600; color: var(--sage); font-size: 0.9rem; margin-bottom: 7px; }
+.tip-text { color: rgba(244,240,232,0.6); font-size: 0.85rem; line-height: 1.65; }
+
+footer {
+  background: var(--ink);
+  padding: 26px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+[data-theme="dark"] footer { background: #080f09; }
+.footer-text { font-family: 'DM Mono', monospace; font-size: 0.76rem; color: rgba(244,240,232,0.3); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 28px; }
+  .hero-left::after { display: none; }
+  .filter-section { padding: 14px 20px; }
+  .search-wrap { margin-left: 0; width: 100%; }
+  #searchInput { width: 100%; }
+  #searchInput:focus { width: 100%; }
+  .section { padding: 48px 20px; }
+  .tips-section { padding: 44px 20px; }
+  footer { padding: 20px 24px; }
+  .modal-top { padding: 20px 22px 16px; }
+  .modal-body { padding: 18px 22px 26px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">📍Géomatique - Projets</div>
+    <h1 class="hero-title">Choisissez votre<br><em>projet SIG</em></h1>
+    <p class="hero-desc">7 projets structurés avec méthodologie complète, outils recommandés et livrables clairs. Cliquez sur un projet pour voir tous les détails.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="hero-cta">Voir les projets ↓</a>
+      <button class="theme-toggle" id="themeBtn">🌙 Mode sombre</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="map-graphic" viewBox="0 0 440 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="60"  x2="440" y2="60"  stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="0" y1="120" x2="440" y2="120" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="0" y1="180" x2="440" y2="180" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="0" y1="240" x2="440" y2="240" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="0" y1="300" x2="440" y2="300" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="60"  y1="0" x2="60"  y2="360" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="140" y1="0" x2="140" y2="360" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="220" y1="0" x2="220" y2="360" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="300" y1="0" x2="300" y2="360" stroke="#d4ccb8" stroke-width="1"/>
+      <line x1="380" y1="0" x2="380" y2="360" stroke="#d4ccb8" stroke-width="1"/>
+      <polygon points="80,80 180,50 250,90 230,160 140,180 70,150" fill="#7aab82" fill-opacity="0.5" stroke="#3a6b45" stroke-width="2"/>
+      <rect x="260" y="100" width="120" height="100" fill="#4a82ab" fill-opacity="0.25" stroke="#4a82ab" stroke-width="2" rx="4"/>
+      <path d="M0,200 Q80,190 160,210 Q240,230 320,220 Q380,215 440,225" stroke="#4a82ab" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="275" y="115" width="20" height="25" fill="#4a82ab" fill-opacity="0.6" rx="2"/>
+      <rect x="305" y="108" width="28" height="32" fill="#4a82ab" fill-opacity="0.6" rx="2"/>
+      <rect x="343" y="120" width="22" height="20" fill="#4a82ab" fill-opacity="0.6" rx="2"/>
+      <ellipse cx="160" cy="270" rx="80" ry="55" stroke="#c4824a" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+      <ellipse cx="160" cy="270" rx="50" ry="33" stroke="#c4824a" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+      <ellipse cx="160" cy="270" rx="22" ry="15" stroke="#c4824a" stroke-width="1.5" fill="#c4824a" fill-opacity="0.2"/>
+      <circle cx="155" cy="115" r="10" fill="#3a6b45"/><circle cx="155" cy="115" r="5" fill="white"/>
+      <circle cx="310" cy="145" r="10" fill="#4a82ab"/><circle cx="310" cy="145" r="5" fill="white"/>
+      <circle cx="160" cy="268" r="10" fill="#c4824a"/><circle cx="160" cy="268" r="5" fill="white"/>
+      <rect x="320" y="270" width="110" height="76" fill="white" fill-opacity="0.9" rx="6" stroke="#d4ccb8"/>
+      <circle cx="336" cy="288" r="5" fill="#7aab82"/>
+      <text x="346" y="292" font-family="monospace" font-size="9" fill="#0f1a12">Forêt</text>
+      <circle cx="336" cy="305" r="5" fill="#4a82ab"/>
+      <text x="346" y="309" font-family="monospace" font-size="9" fill="#0f1a12">Urbain</text>
+      <circle cx="336" cy="322" r="5" fill="#c4824a"/>
+      <text x="346" y="326" font-family="monospace" font-size="9" fill="#0f1a12">Relief</text>
+      <rect x="336" y="330" width="10" height="3" fill="#4a82ab" rx="1"/>
+      <text x="351" y="337" font-family="monospace" font-size="9" fill="#0f1a12">Rivière</text>
+    </svg>
+    <div class="stat-pills">
+      <div class="pill"><span class="pill-dot"></span>7 projets disponibles</div>
+      <div class="pill"><span class="pill-dot"></span>Méthodologie incluse</div>
+      <div class="pill"><span class="pill-dot"></span>Outils QGIS / ArcGIS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FILTRE + RECHERCHE ══ -->
+<nav class="filter-section" aria-label="Filtres et recherche">
+  <span class="filter-label">Filtrer :</span>
+  <button class="filter-btn active" data-filter="all">Tous</button>
+  <button class="filter-btn" data-filter="env">🌱 Environnement</button>
+  <button class="filter-btn" data-filter="urban">🏙️ Urbain</button>
+  <button class="filter-btn" data-filter="risk">⚠️ Risques</button>
+  <button class="filter-btn" data-filter="data">📊 Données</button>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Rechercher un projet…" aria-label="Rechercher">
+  </div>
+</nav>
+
+<!-- ══ PROJETS ══ -->
+<section class="section" id="projects">
+  <div class="section-header">
+    <h2 class="section-title">Projets proposés</h2>
+    <span class="section-count" id="count">7 projets</span>
+  </div>
+  <p class="no-results" id="noResults">Aucun projet ne correspond à votre recherche.</p>
+
+  <div class="projects-grid" id="grid">
+
+    <article class="project-card" data-category="urban data" data-id="0">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0f8;">🏙️</div>
+        <div class="card-tags"><span class="tag tag-urban">Urbain</span><span class="tag tag-data">SIG</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 01</div>
+        <h3 class="card-title">Analyse de l'accessibilité urbaine</h3>
+        <p class="card-desc">Cartographier les zones d'un quartier selon leur accessibilité aux services essentiels via des zones tampons et analyses de réseau routier.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(0)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="env data" data-id="1">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f5eb;">🛰️</div>
+        <div class="card-tags"><span class="tag tag-env">Environnement</span><span class="tag tag-data">Télédétection</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 02</div>
+        <h3 class="card-title">Suivi de la déforestation</h3>
+        <p class="card-desc">Comparer des images satellite à deux dates pour quantifier et cartographier la perte de couvert forestier dans une région donnée.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(1)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="risk env" data-id="2">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fdf0e4;">💧</div>
+        <div class="card-tags"><span class="tag tag-risk">Risques</span><span class="tag tag-env">Environnement</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 03</div>
+        <h3 class="card-title">Cartographie du risque d'inondation</h3>
+        <p class="card-desc">Croiser un modèle numérique de terrain, des données hydrologiques et l'occupation du sol pour identifier les zones vulnérables.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(2)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="urban env" data-id="3">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f0f8;">🌆</div>
+        <div class="card-tags"><span class="tag tag-urban">Urbain</span><span class="tag tag-data">Télédétection</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 04</div>
+        <h3 class="card-title">Analyse de l'étalement urbain</h3>
+        <p class="card-desc">Analyser l'évolution de l'emprise urbaine sur 20–30 ans et mesurer l'impact sur les terres agricoles et naturelles environnantes.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(3)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="urban env" data-id="4">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fff0e8;">🌡️</div>
+        <div class="card-tags"><span class="tag tag-urban">Urbain</span><span class="tag tag-env">Environnement</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 05</div>
+        <h3 class="card-title">Îlots de chaleur urbains</h3>
+        <p class="card-desc">Utiliser des données thermiques satellite pour localiser les îlots de chaleur et les corréler avec le manque d'espaces verts ou la densité du bâti.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(4)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="env data" data-id="5">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f5eb;">🌾</div>
+        <div class="card-tags"><span class="tag tag-env">Environnement</span><span class="tag tag-data">Multicritère</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 06</div>
+        <h3 class="card-title">Carte d'aptitude des terres agricoles</h3>
+        <p class="card-desc">Réaliser une analyse multicritère (pente, sol, précipitations, exposition) pour identifier les zones les plus favorables à une culture.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(5)">Voir les détails →</button>
+      </div>
+    </article>
+
+    <article class="project-card" data-category="env risk" data-id="6">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e8f5eb;">🦌</div>
+        <div class="card-tags"><span class="tag tag-env">Environnement</span><span class="tag tag-risk">Biodiversité</span></div>
+      </div>
+      <div class="card-body">
+        <div class="card-num">Projet 07</div>
+        <h3 class="card-title">Fragmentation des habitats naturels</h3>
+        <p class="card-desc">Analyser la connectivité écologique d'une forêt en identifiant les corridors biologiques entre les habitats fragmentés.</p>
+      </div>
+      <div class="card-footer">
+        <div class="difficulty"><span class="diff-label">Difficulté</span>
+          <div class="diff-dots"><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div></div>
+        </div>
+        <button class="expand-btn" onclick="openModal(6)">Voir les détails →</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ TIPS ══ -->
+<section class="tips-section">
+  <h2 class="tips-header">Conseils pour réussir tes examens </h2>
+  <div class="tip-card"><div class="tip-icon">📦</div><div class="tip-title">Données gratuites</div><p class="tip-text">Copernicus, USGS Earth Explorer, OpenStreetMap et Natural Earth offrent des données vectorielles et raster accessibles gratuitement.</p></div>
+  <div class="tip-card"><div class="tip-icon">🧭</div><div class="tip-title">Cadre méthodologique</div><p class="tip-text">Définissez la zone d'étude, les objectifs et les indicateurs avant de choisir vos outils et données.</p></div>
+  <div class="tip-card"><div class="tip-icon">🗺️</div><div class="tip-title">Cartographie soignée</div><p class="tip-text">Toute carte doit inclure : titre, légende, flèche nord, échelle, projection et source. Ne les négligez pas.</p></div>
+  <div class="tip-card"><div class="tip-icon">✍️</div><div class="tip-title">Rapport structuré</div><p class="tip-text">Introduction → Contexte → Méthodologie → Résultats → Discussion → Conclusion.</p></div>
+</section>
+
+<footer>
+  <span class="footer-text">Géomatique · Guide de projets · Examen Final</span>
+  <span class="footer-text">HTML · CSS · Vanilla JS</span>
+</footer>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal" id="modalBox">
+    <div class="modal-progress"><div class="modal-progress-fill" id="modalProgressFill"></div></div>
+    <div class="modal-top">
+      <div class="modal-title-wrap">
+        <div class="modal-counter" id="modalCounter"></div>
+        <h2 class="modal-title" id="modalTitle">—</h2>
+      </div>
+      <div class="modal-controls">
+        <button class="modal-nav-btn" id="prevBtn" aria-label="Précédent">←</button>
+        <button class="modal-nav-btn" id="nextBtn" aria-label="Suivant">→</button>
+        <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ── Données ── */
+const projects = [
+  {
+    title: "Analyse de l'accessibilité urbaine",
+    objective: "Évaluer et cartographier l'accès des habitants d'un quartier aux services essentiels (hôpitaux, écoles, commerces, transports en commun) en mesurant les distances et les temps de trajet.",
+    steps: ["Délimiter la zone d'étude et collecter les couches de base (voirie, bâtiments, POI).","Télécharger les données OSM ou BDTOPO pour les équipements (hôpitaux, écoles, arrêts de bus).","Créer des zones tampons (500 m, 1 km, 2 km) autour de chaque service.","Réaliser une analyse de réseau (QNEAT3 dans QGIS ou Network Analyst sous ArcGIS).","Calculer un indice d'accessibilité global en combinant les couches par pondération.","Produire des cartes choroplèthes et identifier les déserts de services."],
+    tools: ["QGIS 3.x","QNEAT3","OpenStreetMap","BDTOPO / IGN","GeoPandas (optionnel)"],
+    deliverables: ["🗺️ Carte d'accessibilité par isochrones","📊 Tableau comparatif des quartiers","📄 Rapport méthodologique (5–8 pages)"],
+  },
+  {
+    title: "Suivi de la déforestation par télédétection",
+    objective: "Quantifier et localiser la perte de couvert forestier entre deux dates en analysant des images satellite multitemporelles.",
+    steps: ["Télécharger les images Landsat 8/9 ou Sentinel-2 sur la zone et les deux périodes (ex : 2000 et 2023).","Pré-traiter les images : corrections atmosphériques, découpage sur la zone d'étude.","Calculer le NDVI (indice de végétation) pour chaque date.","Classifier les images (supervisée ou non supervisée) pour extraire la classe 'forêt'.","Réaliser une détection de changement (différence NDVI ou comparaison des classifications).","Calculer les surfaces perdues et créer une carte de la déforestation."],
+    tools: ["QGIS + Semi-Automatic Classification Plugin","Google Earth Engine","USGS EarthExplorer","Copernicus Hub"],
+    deliverables: ["🛰️ Cartes de couvert forestier (avant/après)","📐 Statistiques de déforestation (ha/an)","📄 Rapport avec analyse temporelle"],
+  },
+  {
+    title: "Cartographie du risque d'inondation",
+    objective: "Identifier et hiérarchiser les zones exposées au risque d'inondation en croisant données topographiques, hydrologiques et d'occupation du sol.",
+    steps: ["Télécharger un MNT (SRTM 30m ou RGE Alti) et le pré-traiter (remplissage des sinks).","Extraire le réseau hydrographique et délimiter les bassins versants.","Calculer les paramètres morphométriques : pente, accumulation de flux, TWI.","Croiser avec l'occupation du sol (imperméabilité, densité urbaine).","Créer un indice de risque multicritère par pondération (AHP ou analyse booléenne).","Valider la carte avec des données historiques d'inondations si disponibles."],
+    tools: ["QGIS + SAGA GIS","SRTM / RGE Alti","BD TOPO / Corine Land Cover","QGIS WhiteboxTools"],
+    deliverables: ["💧 Carte de risque d'inondation (4–5 classes)","🗂️ Carte des bassins versants","📄 Rapport d'analyse hydrogéomorphologique"],
+  },
+  {
+    title: "Analyse de l'étalement urbain",
+    objective: "Mesurer et visualiser l'expansion de l'urbanisation sur une période de 20–30 ans, et analyser ses impacts sur les espaces agricoles et naturels.",
+    steps: ["Collecter des images Landsat pour 3 dates (ex : 1990, 2005, 2023).","Classifier chaque image pour extraire la classe urbaine.","Calculer les superficies urbanisées à chaque date et les taux d'évolution.","Cartographier les zones nouvellement urbanisées par soustraction des couches.","Analyser l'impact sur les terres agricoles (superposition avec Corine Land Cover).","Produire des graphiques et une animation temporelle si possible."],
+    tools: ["QGIS","Google Earth Engine","Landsat 4/5/8/9","Corine Land Cover (CLC)"],
+    deliverables: ["🌆 Cartes de l'évolution urbaine par période","📊 Graphiques de croissance","📄 Rapport d'analyse spatiotemporelle"],
+  },
+  {
+    title: "Cartographie des îlots de chaleur urbains",
+    objective: "Localiser et caractériser les îlots de chaleur en milieu urbain à partir de données thermiques satellite et les corréler avec l'environnement bâti et végétal.",
+    steps: ["Télécharger des images Landsat 8/9 (bande thermique TIRS) en été.","Calculer la température de surface terrestre (LST) à partir des radiances.","Calculer les indices de végétation (NDVI) et d'imperméabilité des surfaces (NDBI).","Réaliser des corrélations statistiques entre LST, NDVI, NDBI et densité du bâti.","Cartographier les zones chaudes et les espaces verts rafraîchissants.","Formuler des recommandations d'aménagement basées sur les résultats."],
+    tools: ["QGIS + SCP Plugin","Landsat 8/9 Collection 2","SNAP (ESA)","Python / Rasterio (optionnel)"],
+    deliverables: ["🌡️ Carte de température de surface","🌿 Carte de corrélation NDVI / LST","📄 Rapport avec recommandations"],
+  },
+  {
+    title: "Carte d'aptitude des terres agricoles",
+    objective: "Identifier les zones les plus favorables à une culture spécifique en combinant plusieurs critères environnementaux via une analyse spatiale multicritère.",
+    steps: ["Choisir une culture cible (blé, maïs, vigne…) et définir ses exigences agro-climatiques.","Collecter les données : pente (MNT), type de sol, précipitations, température, exposition.","Reclasser chaque couche selon l'aptitude (1 = défavorable → 5 = très favorable).","Attribuer des poids à chaque critère via la méthode AHP.","Combiner les couches reclassées et pondérées (somme pondérée).","Valider avec des données d'usage des sols existants."],
+    tools: ["QGIS + Calculatrice raster","SoilGrids (FAO)","WorldClim / Chelsa","SRTM MNT"],
+    deliverables: ["🌾 Carte d'aptitude en 4–5 classes","📋 Matrice AHP des poids","📄 Rapport méthodologique MCE"],
+  },
+  {
+    title: "Fragmentation des habitats naturels",
+    objective: "Évaluer la connectivité écologique d'un massif forestier et identifier les corridors biologiques permettant les déplacements de la faune.",
+    steps: ["Délimiter les patches forestiers à partir d'une classification satellitaire ou d'une couche vectorielle.","Calculer les métriques de fragmentation (taille, périmètre, distance) avec Fragstats ou QGIS.","Modéliser la résistance des surfaces (routes, urbanisation) à la circulation de la faune.","Identifier les corridors potentiels via l'analyse du chemin de moindre coût (Least Cost Path).","Cartographier les passages à faune prioritaires.","Comparer avec des données de présence d'espèces si disponibles."],
+    tools: ["QGIS + LecoS plugin","FRAGSTATS","Graphab","Corine Land Cover / BD Forêt"],
+    deliverables: ["🦌 Carte des patches et corridors","📊 Métriques de fragmentation","📄 Rapport écologique avec propositions"],
+  }
+];
+
+/* ── Barre de progression (page) ── */
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+/* ── Mode sombre ── */
+document.getElementById('themeBtn').addEventListener('click', function() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+  this.textContent = dark ? '🌙 Mode sombre' : '☀️ Mode clair';
+});
+
+/* ── Filtre + Recherche ── */
+let currentFilter = 'all';
+let currentSearch = '';
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+
+function applyFilters() {
+  const cards = document.querySelectorAll('.project-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const cat   = card.dataset.category;
+    const title = card.querySelector('.card-title').textContent.toLowerCase();
+    const desc  = card.querySelector('.card-desc').textContent.toLowerCase();
+    const ok = (currentFilter === 'all' || cat.includes(currentFilter))
+            && (!currentSearch || title.includes(currentSearch) || desc.includes(currentSearch));
+    card.classList.toggle('hidden', !ok);
+    if (ok) visible++;
+  });
+  document.getElementById('count').textContent = `${visible} projet${visible !== 1 ? 's' : ''}`;
+  document.getElementById('noResults').classList.toggle('show', visible === 0);
+}
+
+/* ── Modal ── */
+let currentId = 0;
+
+function renderModal(id) {
+  currentId = id;
+  const p = projects[id];
+  document.getElementById('modalCounter').textContent = `Projet ${id + 1} / ${projects.length}`;
+  document.getElementById('modalTitle').textContent = p.title;
+
+  const steps  = p.steps.map((s,i) => `<li><span class="step-num">${String(i+1).padStart(2,'0')}</span>${s}</li>`).join('');
+  const tools  = p.tools.map(t => `<span class="tool-chip">${t}</span>`).join('');
+  const delivs = p.deliverables.map(d => {
+    const icon = d.split(' ')[0];
+    return `<div class="deliv-item"><span>${icon}</span>${d.slice(d.indexOf(' ')+1)}</div>`;
+  }).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <p class="modal-section-title">Objectif</p>
+    <p class="modal-text">${p.objective}</p>
+    <p class="modal-section-title">Méthodologie étape par étape</p>
+    <ul class="steps-list">${steps}</ul>
+    <p class="modal-section-title">Outils recommandés</p>
+    <div class="tools-grid">${tools}</div>
+    <p class="modal-section-title">Livrables attendus</p>
+    <div class="deliverables">${delivs}</div>
+  `;
+
+  document.getElementById('prevBtn').disabled = id === 0;
+  document.getElementById('nextBtn').disabled = id === projects.length - 1;
+  const box = document.getElementById('modalBox');
+  box.scrollTop = 0;
+  document.getElementById('modalProgressFill').style.width = '0%';
+}
+
+function openModal(id) {
+  renderModal(id);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => { if (currentId > 0) renderModal(currentId - 1); });
+document.getElementById('nextBtn').addEventListener('click', () => { if (currentId < projects.length - 1) renderModal(currentId + 1); });
+
+/* Progression de lecture dans le modal */
+document.getElementById('modalBox').addEventListener('scroll', function() {
+  const pct = this.scrollTop / (this.scrollHeight - this.clientHeight) * 100;
+  document.getElementById('modalProgressFill').style.width = pct + '%';
+});
+
+/* Clavier */
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+document.addEventListener('keydown', e => {
+  const open = document.getElementById('modalOverlay').classList.contains('open');
+  if (e.key === 'Escape') closeModal();
+  if (open && e.key === 'ArrowRight' && currentId < projects.length - 1) renderModal(currentId + 1);
+  if (open && e.key === 'ArrowLeft'  && currentId > 0)                   renderModal(currentId - 1);
+});
+</script>
+</body>
+<!-- 🔐 AJOUTER JUSTE APRÈS <body> -->
+
+<div id="lockScreen">
+
+  <div class="lock-box">
+
+    <h2>🔐 Accès sécurisé PLT</h2>
+
+    <p>Entrez le code PIN</p>
+
+    <input
+      type="password"
+      id="pinInput"
+      placeholder="Code PIN"
+      maxlength="6"
+    >
+
+    <button onclick="checkPin()">
+      Entrer
+    </button>
+
+    <p id="errorMsg"></p>
+
+  </div>
+
+</div>
+
+<style>
+
+/* 🔐 CSS SÉCURITÉ */
+
+#lockScreen{
+  position: fixed;
+  inset: 0;
+  background: #0f1a12;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+}
+
+.lock-box{
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.lock-box h2{
+  margin-bottom: 10px;
+  color: #0f1a12;
+}
+
+.lock-box p{
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.lock-box input{
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 16px;
+  outline: none;
+}
+
+.lock-box button{
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3a6b45;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lock-box button:hover{
+  background: #2d5536;
+}
+
+#errorMsg{
+  color: red;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+</style>
+
+<script>
+
+/* 🔐 VÉRIFICATION DU PIN */
+
+let attempts = 0;
+
+function checkPin(){
+
+  const pin =
+    document.getElementById('pinInput').value;
+
+  const correctPin = "2006";
+
+  attempts++;
+
+  if(pin === correctPin){
+
+    localStorage.setItem('access','granted');
+
+    document
+      .getElementById('lockScreen')
+      .style.display = 'none';
+
+  }else{
+
+    document
+      .getElementById('errorMsg')
+      .textContent = "Code incorrect";
+
+    if(attempts >= 3){
+
+      alert("Trop de tentatives");
+
+      document
+        .getElementById('pinInput')
+        .disabled = true;
+
+    }
+
+  }
+
+}
+
+/* 🔐 Session sauvegardée */
+
+if(localStorage.getItem('access') === 'granted'){
+
+  document
+    .getElementById('lockScreen')
+    .style.display = 'none';
+
+}
+
+</script>
+</html
